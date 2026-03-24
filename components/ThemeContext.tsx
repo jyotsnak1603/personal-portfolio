@@ -1,7 +1,7 @@
 'use client'
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 
-export type Theme = 'dark' | 'light' | 'warm'
+export type Theme = 'dark' | 'warm'
 
 interface ThemeContextType {
   theme: Theme
@@ -35,20 +35,6 @@ const themes = {
     accent3:      '#ffbe0b',          // neon yellow
   },
 
-  // ── LIGHT: Deep slate violet — easy on eyes, not white
-  light: {
-    bg:           '#13111e',          // deep slate — NOT white
-    bgMid:        '#1c1830',          // slightly lifted
-    surface:      'rgba(167,139,250,0.08)',
-    surfaceHover: 'rgba(167,139,250,0.14)',
-    border:       'rgba(167,139,250,0.3)',
-    text:         '#ede8ff',          // soft lavender white
-    textMuted:    'rgba(220,210,255,0.72)',
-    accent1:      '#c4b5fd',          // bright violet
-    accent2:      '#f472b6',          // soft pink
-    accent3:      '#fbbf24',          // warm gold
-  },
-
   // ── WARM: Rich amber night — deep brown-black, golden neon
   warm: {
     bg:           '#0c0700',          // deep amber-black
@@ -64,21 +50,36 @@ const themes = {
   },
 }
 
-const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
-  setTheme: () => {},
-  colors: themes.dark,
-})
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setThemeState] = useState<Theme>('dark')
+
+  useEffect(() => {
+    let saved = localStorage.getItem('portfolio-theme') as Theme
+    if (saved === 'light' as any) saved = 'dark'
+    if (saved) setThemeState(saved)
+  }, [])
+
+  const setTheme = (t: Theme) => {
+    setThemeState(t)
+    localStorage.setItem('portfolio-theme', t)
+    document.body.className = `theme-${t}`
+  }
+
+  const colors = themes[theme]
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, colors: themes[theme] }}>
+    <ThemeContext.Provider value={{ theme, setTheme, colors }}>
       {children}
     </ThemeContext.Provider>
   )
 }
 
 export function useTheme() {
-  return useContext(ThemeContext)
+  const context = useContext(ThemeContext)
+  if (context === undefined) {
+    throw new Error('useTheme must be used within a ThemeProvider')
+  }
+  return context
 }

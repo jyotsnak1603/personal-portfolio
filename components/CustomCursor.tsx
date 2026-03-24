@@ -1,36 +1,46 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { useTheme } from './ThemeContext' // Assuming ThemeContext is in the same directory or a known path
 
 export default function CustomCursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 })
-  const [dotPos, setDotPos] = useState({ x: -100, y: -100 })
-  const [clicking, setClicking] = useState(false)
+  const [pos, setPos] = useState({ x: 0, y: 0 })
+  const [isHov, setIsHov] = useState(false)
 
   useEffect(() => {
-    const moveCursor = (e: MouseEvent) => {
-      setPos({ x: e.clientX - 10, y: e.clientY - 10 })
-      setTimeout(() => setDotPos({ x: e.clientX - 3, y: e.clientY - 3 }), 60)
-    }
-    const down = () => setClicking(true)
-    const up = () => setClicking(false)
-    window.addEventListener('mousemove', moveCursor)
-    window.addEventListener('mousedown', down)
-    window.addEventListener('mouseup', up)
+    const update = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY })
+    const hovIn = () => setIsHov(true)
+    const hovOut = () => setIsHov(false)
+
+    window.addEventListener('mousemove', update)
+    document.querySelectorAll('button, a, [role="button"]').forEach(el => {
+      el.addEventListener('mouseenter', hovIn)
+      el.addEventListener('mouseleave', hovOut)
+    })
+
     return () => {
-      window.removeEventListener('mousemove', moveCursor)
-      window.removeEventListener('mousedown', down)
-      window.removeEventListener('mouseup', up)
+      window.removeEventListener('mousemove', update)
     }
   }, [])
 
   return (
     <>
-      <div className="custom-cursor" style={{
-        left: pos.x, top: pos.y,
-        transform: clicking ? 'scale(0.7)' : 'scale(1)',
-        transition: 'transform 0.1s ease, border-color 0.2s',
-      }} />
-      <div className="custom-cursor-dot" style={{ left: dotPos.x, top: dotPos.y }} />
+      <div
+        className="custom-cursor"
+        style={{
+          left: `${pos.x}px`,
+          top: `${pos.y}px`,
+          transform: `translate(-50%, -50%) ${isHov ? 'scale(1.8)' : 'scale(1)'}`,
+          opacity: isHov ? 0.6 : 1,
+        }}
+      />
+      <div
+        className="custom-cursor-dot"
+        style={{
+          left: `${pos.x}px`,
+          top: `${pos.y}px`,
+          transform: 'translate(-50%, -50%)',
+        }}
+      />
     </>
   )
 }

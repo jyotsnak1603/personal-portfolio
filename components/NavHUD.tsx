@@ -19,24 +19,25 @@ export default function NavHUD({ currentSection, totalSections, sectionNames, on
       {/* HUD top bar */}
       <div style={{
         position: 'fixed', top: '12px', left: '50%', transform: 'translateX(-50%)',
-        zIndex: 500, display: 'flex', alignItems: 'center', gap: '12px',
-        fontFamily: 'Orbitron, monospace', fontSize: '0.6rem', letterSpacing: '2px',
-        color: 'rgba(0,245,255,0.6)',
+        zIndex: 500, display: 'flex', alignItems: 'center', gap: '8px',
+        fontFamily: 'Orbitron, monospace', fontSize: '0.55rem', letterSpacing: '2px',
+        color: 'rgba(0,245,255,0.6)', width: 'max-content',
       }}>
-        <span>LEVEL {String(currentSection + 1).padStart(2, '0')}</span>
-        <span style={{ color: 'rgba(255,255,255,0.2)' }}>◈</span>
-        <span style={{ color: 'rgba(0,245,255,0.9)' }}>{sectionNames[currentSection]?.toUpperCase()}</span>
-        <span style={{ color: 'rgba(255,255,255,0.2)' }}>◈</span>
-        <span>{String(totalSections).padStart(2, '0')} TOTAL</span>
+        <span className="hidden sm:inline">LEVEL {String(currentSection + 1).padStart(2, '0')}</span>
+        <span className="hidden sm:inline" style={{ color: 'rgba(255,255,255,0.2)' }}>◈</span>
+        <span style={{ color: 'rgba(0,245,255,0.9)', textShadow: '0 0 8px rgba(0,245,255,0.4)' }}>{sectionNames[currentSection]?.toUpperCase()}</span>
+        <span className="hidden sm:inline" style={{ color: 'rgba(255,255,255,0.2)' }}>◈</span>
+        <span className="hidden sm:inline">{String(totalSections).padStart(2, '0')} TOTAL</span>
       </div>
 
       {/* Back button — always shown, section 0 goes back to intro */}
       <button
         onClick={onBack}
         className="game-btn game-btn-pink"
+        aria-label="Go back to previous section"
         style={{
-          position: 'fixed', left: '24px', bottom: '40px',
-          zIndex: 500, fontSize: '1rem', padding: '10px 22px',
+          position: 'fixed', left: '24px', bottom: '24px',
+          zIndex: 500, fontSize: '0.9rem', padding: '8px 18px',
         }}
       >
         ◀ BACK
@@ -47,9 +48,10 @@ export default function NavHUD({ currentSection, totalSections, sectionNames, on
         <button
           onClick={onNext}
           className="game-btn"
+          aria-label="Go to next section"
           style={{
-            position: 'fixed', right: '24px', bottom: '40px',
-            zIndex: 500, fontSize: '1rem', padding: '10px 22px',
+            position: 'fixed', right: '24px', bottom: '24px',
+            zIndex: 500, fontSize: '0.9rem', padding: '8px 18px',
           }}
         >
           NEXT ▶

@@ -55,6 +55,7 @@ export default function Contact() {
               href={c.link}
               target={c.link.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
+              aria-label={`Contact via ${c.label}: ${c.value}`}
               onMouseEnter={() => setHoveredContact(i)}
               onMouseLeave={() => setHoveredContact(null)}
               style={{

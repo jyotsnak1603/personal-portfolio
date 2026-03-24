@@ -211,7 +211,9 @@ export default function Projects() {
               >
                 📋 VIEW DETAILS
               </button>
-              <a href={proj.github} target="_blank" rel="noopener noreferrer" style={{
+              <a href={proj.github} target="_blank" rel="noopener noreferrer" 
+                aria-label={`View ${proj.name} on GitHub`}
+                style={{
                 fontFamily:'Orbitron,monospace',fontSize:'1.1rem',letterSpacing:'2px',
                 padding:'8px 18px',border:'1px solid rgba(255,255,255,0.2)',
                 background:'rgba(255,255,255,0.04)',color:colors.textMuted,
@@ -309,7 +311,9 @@ export default function Projects() {
               </div>
             </div>
 
-            <a href={proj.github} target="_blank" rel="noopener noreferrer" className="game-btn" style={{
+            <a href={proj.github} target="_blank" rel="noopener noreferrer" className="game-btn" 
+              aria-label={`View ${proj.name} repository on GitHub`}
+              style={{
               display:'inline-flex',alignItems:'center',gap:'8px',
               textDecoration:'none',fontSize:'1.1rem',
             }}>

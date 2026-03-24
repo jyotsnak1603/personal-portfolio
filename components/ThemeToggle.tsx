@@ -3,7 +3,6 @@ import { useTheme, Theme } from './ThemeContext'
 
 const modes: { key: Theme; label: string; icon: string; desc: string }[] = [
   { key: 'dark',  label: 'CYBER',  icon: '⚡', desc: 'Cyberpunk Black'  },
-  { key: 'light', label: 'LIGHT',  icon: '☀️', desc: 'Clean Day Mode'   },
   { key: 'warm',  label: 'EMBER',  icon: '🔥', desc: 'Warm Amber Night' },
 ]
 
@@ -21,13 +20,14 @@ export default function ThemeToggle() {
     <div style={{
       position: 'fixed', top: '8px', right: '16px',
       zIndex: 800,
-      display: 'flex', gap: '5px',
+      display: 'flex', gap: '5px', alignItems: 'center',
     }}>
       {modes.map(m => (
         <button
           key={m.key}
           onClick={() => handleSet(m.key)}
           title={m.desc}
+          aria-label={`Switch to ${m.label} theme`}
           style={{
             fontFamily: 'Orbitron, monospace',
             fontSize: '0.62rem',
@@ -39,7 +39,7 @@ export default function ThemeToggle() {
             cursor: 'none',
             transition: 'all 0.25s',
             backdropFilter: 'blur(10px)',
-            clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)',
+            clipPath: 'polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%)',
             boxShadow: theme === m.key ? '0 0 12px rgba(255,255,255,0.15)' : 'none',
           }}
         >

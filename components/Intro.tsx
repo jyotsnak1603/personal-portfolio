@@ -108,6 +108,26 @@ export default function Intro({ onStart }: IntroProps) {
           <button onClick={()=>setPhase('hero')} className="game-btn" style={{fontSize:'1rem',letterSpacing:'4px',padding:'14px 44px',animation:'neonFlicker 3s infinite'}}>
             ▶ PRESS START
           </button>
+          
+          <button 
+            onClick={onStart}
+            style={{
+              marginTop: '40px',
+              fontFamily: 'Orbitron, monospace',
+              fontSize: '0.65rem',
+              letterSpacing: '3px',
+              color: 'rgba(255,255,255,0.25)',
+              background: 'transparent',
+              border: 'none',
+              cursor: 'none',
+              transition: 'color 0.3s',
+            }}
+            onMouseEnter={e => e.currentTarget.style.color = colors.accent1}
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.25)'}
+          >
+            SKIP INTRO ⏭
+          </button>
+
           <div style={{marginTop:'22px',fontFamily:'Rajdhani,sans-serif',fontSize:'0.68rem',letterSpacing:'4px',color:colors.textMuted}}>INSERT COIN TO EXPLORE</div>
         </div>
       )}
@@ -242,7 +262,9 @@ export default function Intro({ onStart }: IntroProps) {
               {/* socials */}
               <div style={{display:'flex',gap:'7px',flexWrap:'wrap'}}>
                 {SOCIALS.map((s,i)=>(
-                  <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" style={{
+                  <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" 
+                    aria-label={`Visit my ${s.label}`}
+                    style={{
                     display:'flex',alignItems:'center',gap:'5px',padding:'6px 12px',
                     background:`rgba(${s.c},0.06)`,border:`1px solid rgba(${s.c},0.22)`,
                     color:`rgb(${s.c})`,fontFamily:'Orbitron,monospace',fontSize:'0.41rem',
@@ -256,10 +278,10 @@ export default function Intro({ onStart }: IntroProps) {
               {/* CTAs */}
               {vis.btns && (
                 <div style={{display:'flex',gap:'12px',flexWrap:'wrap',paddingTop:'2px',animation:'fadeInScale 0.45s ease-out'}}>
-                  <button onClick={onStart} className="game-btn" style={{fontSize:'0.77rem',letterSpacing:'2px',padding:'11px 26px'}}>
+                  <button onClick={onStart} className="game-btn" aria-label="Enter the portfolio" style={{fontSize:'0.77rem',letterSpacing:'2px',padding:'11px 26px'}}>
                     DIVE IN ►
                   </button>
-                  <a href="/Jyotsna_Resume.pdf" download style={{
+                  <a href="/Jyotsna_Resume.pdf" download aria-label="Download my Resume PDF" style={{
                     fontFamily:'Orbitron,monospace',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',
                     padding:'11px 20px',border:`2px solid ${colors.accent3}`,background:'rgba(255,190,11,0.05)',
                     color:colors.accent3,textDecoration:'none',fontSize:'0.7rem',

@@ -221,7 +221,9 @@ export default function Skills() {
         </div>
         <div style={{ display:'flex', gap:'10px', flexWrap:'wrap', justifyContent:'center' }}>
           {SOCIALS.map((s,i) => (
-            <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" style={{
+            <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" 
+              aria-label={`Visit my ${s.label}`}
+              style={{
               display:'flex', alignItems:'center', gap:'8px', padding:'9px 20px',
               background:`${s.c}12`, border:`1px solid ${s.c}45`,
               color:s.c, fontFamily:'Orbitron,monospace', fontSize:'0.6rem',

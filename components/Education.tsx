@@ -89,6 +89,10 @@ export default function Education() {
               <div
                 key={e.institute}
                 onClick={()=>setActiveEdu(i)}
+                role="button"
+                aria-label={`View education details for ${e.institute}`}
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActiveEdu(i) }}
                 style={{
                   display:'flex',flexDirection:'column',alignItems:'center',
                   gap:'12px',cursor:'none',

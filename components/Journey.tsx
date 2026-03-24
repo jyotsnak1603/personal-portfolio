@@ -85,6 +85,11 @@ export default function JourneySection() {
             <div
               key={i}
               onClick={() => setActive(active===i ? null : i)}
+              role="button"
+              aria-expanded={active===i}
+              aria-label={`Story card: ${card.title}. Click to ${active===i ? 'collapse' : 'expand'}.`}
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActive(active===i ? null : i) }}
               style={{
                 background: active===i ? `rgba(${card.color},0.08)` : colors.surface,
                 border: `1px solid rgba(${card.color},${active===i ? '0.45' : '0.18'})`,
