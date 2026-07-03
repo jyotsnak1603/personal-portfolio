@@ -35,7 +35,7 @@ const education = [
     degree:'B.Tech — Computer Science & Engineering',
     duration:'2023 – Present',
     location:'Jalandhar / Phagwara, Punjab',
-    score:'7.65',
+    score:'7.74',
     scoreLabel:'CGPA',
     icon:'🎓',
     color:'0,245,255',

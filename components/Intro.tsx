@@ -8,6 +8,7 @@ const ROLES = ['Full Stack Developer','Data Analyst','Python Engineer','AI Build
 const SOCIALS = [
   { icon:'🐙', label:'GitHub',     url:'https://github.com/jyotsnak1603',          c:'200,200,200' },
   { icon:'💼', label:'LinkedIn',   url:'https://www.linkedin.com/in/jyotsna-chaudhary-0a165828a/', c:'0,150,255'   },
+  { icon:'🔥', label:'LeetCode',   url:'https://leetcode.com/u/jyotsna16/',                        c:'255,161,22'  },
   { icon:'⚡', label:'HackerRank', url:'https://www.hackerrank.com/profile/jyotsnak1603',             c:'0,220,100'   },
   { icon:'👨‍🍳',label:'CodeChef',  url:'https://www.codechef.com/users/jyotsnak16',               c:'255,160,60'  },
 ]

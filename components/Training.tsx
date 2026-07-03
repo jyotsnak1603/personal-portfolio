@@ -96,12 +96,17 @@ export default function Training() {
                 background: 'rgba(255,190,11,0.08)',
                 boxShadow: '0 0 20px rgba(255,190,11,0.3)',
                 animation: 'float 3s ease-in-out infinite',
+                position: 'relative',
               }}>
                 <div style={{
                   fontFamily: 'Orbitron, monospace',
                   fontSize: '1.4rem',
                   fontWeight: 900,
                   color: '#ffbe0b',
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
                 }}>
                   {progress}%
                 </div>

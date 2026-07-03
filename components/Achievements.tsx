@@ -23,6 +23,11 @@ const hrCerts = [
 // ── Platform Achievements (CodeChef + Hackathons)
 const competitive = [
   {
+    icon:'🌟', title:'GSSoC 2026 Contributor',  platform:'Open Source',
+    date:'May 2026', color:'255,190,11',
+    desc:'Selected as an open-source contributor for GirlScript Summer of Code 2026.',
+  },
+  {
     icon:'🥈', title:'Problem Solver Silver',  platform:'CodeChef',
     date:'Jan 2026', color:'0,245,255',
     desc:'Earned by consistently solving competitive programming challenges.',
@@ -30,7 +35,7 @@ const competitive = [
   {
     icon:'💯', title:'250+ Problems Solved',    platform:'CodeChef',
     date:'Feb 2026', color:'255,0,110',
-    desc:'Solved 250+ problems across difficulty levels on CodeChef.',
+    desc:'Solved 250+ problems across difficulty levels on CodeChef and LeetCode.',
   },
   {
     icon:'⚡', title:'BinaryBlitz Hackathon',   platform:'Participated',
@@ -104,7 +109,7 @@ function HexBadge({ badge, hovered, onEnter, onLeave, visible, idx }:
         </svg>
         {/* icon */}
         <div style={{
-          position:'relative', zIndex:1,
+          position:'absolute', zIndex:1, top:'50%', left:'50%', transform:'translate(-50%, -50%)',
           fontSize: badge.icon === 'C' ? '1.6rem' : '1.8rem',
           fontFamily: badge.icon === 'C' ? 'Orbitron,monospace' : 'inherit',
           fontWeight: badge.icon === 'C' ? 900 : 'normal',
@@ -168,6 +173,65 @@ export default function Achievements() {
           <p style={{ color:colors.textMuted, fontFamily:'Rajdhani,sans-serif', letterSpacing:'2px', fontSize:'1.1rem' }}>
             EVERY BADGE. EVERY CERT. EVERY WIN.
           </p>
+        </div>
+
+        {/* ══ COMPETITIVE ACHIEVEMENTS ══ */}
+        <div style={{ marginBottom:'52px' }}>
+          {divider('OPEN SOURCE & COMPETITIVE', '255,190,11')}
+
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(220px, 1fr))', gap:'12px' }}>
+            {competitive.map((ach, i) => (
+              <div
+                key={i}
+                onMouseEnter={() => setCompHov(i)}
+                onMouseLeave={() => setCompHov(null)}
+                style={{
+                  background: compHov===i ? `rgba(${ach.color},0.09)` : 'rgba(255,255,255,0.03)',
+                  border:`1px solid rgba(${ach.color},${compHov===i?'0.6':'0.2'})`,
+                  padding:'20px 18px',
+                  transform: visible ? (compHov===i ? 'translateY(-5px)' : 'translateY(0)') : 'translateY(24px)',
+                  opacity: visible ? 1 : 0,
+                  transition:`all 0.35s ease ${i*0.08}s`,
+                  clipPath:'polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)',
+                  boxShadow: compHov===i ? `0 0 24px rgba(${ach.color},0.2)` : 'none',
+                  cursor:'none',
+                }}
+              >
+                {/* icon ring */}
+                <div style={{
+                  width:'52px', height:'52px', borderRadius:'50%',
+                  background:`rgba(${ach.color},0.1)`,
+                  border:`2px solid rgba(${ach.color},${compHov===i?'0.7':'0.3'})`,
+                  display:'flex', alignItems:'center', justifyContent:'center',
+                  fontSize:'1.4rem', marginBottom:'12px',
+                  boxShadow: compHov===i ? `0 0 16px rgba(${ach.color},0.4)` : 'none',
+                  transition:'all 0.3s',
+                }}>{ach.icon}</div>
+
+                <div style={{
+                  fontFamily:'Orbitron,monospace', fontSize:'0.92rem', fontWeight:700,
+                  color:`rgb(${ach.color})`, letterSpacing:'0.5px', marginBottom:'4px', lineHeight:1.4,
+                }}>{ach.title}</div>
+
+                <div style={{ fontFamily:'Rajdhani,sans-serif', fontSize:'1.05rem', color:colors.textMuted, marginBottom:'6px' }}>
+                  {ach.platform}
+                </div>
+
+                {compHov===i && (
+                  <div style={{
+                    fontFamily:'Rajdhani,sans-serif', fontSize:'1rem',
+                    color:colors.textMuted, lineHeight:1.6, marginBottom:'8px',
+                    animation:'fadeInScale 0.25s ease-out',
+                  }}>{ach.desc}</div>
+                )}
+
+                <div style={{
+                  fontFamily:'Orbitron,monospace', fontSize:'1.05rem',
+                  letterSpacing:'2px', color:`rgba(${ach.color},0.5)`,
+                }}>{ach.date}</div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* ══ HACKERRANK BADGES ══ */}
@@ -272,65 +336,6 @@ export default function Achievements() {
                   color:`rgb(${c.color})`,
                   clipPath:'polygon(3px 0%,100% 0%,calc(100% - 3px) 100%,0% 100%)',
                 }}>{c.level}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ══ COMPETITIVE ACHIEVEMENTS ══ */}
-        <div style={{ marginBottom:'52px' }}>
-          {divider('COMPETITIVE ACHIEVEMENTS', '255,190,11')}
-
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(220px, 1fr))', gap:'12px' }}>
-            {competitive.map((ach, i) => (
-              <div
-                key={i}
-                onMouseEnter={() => setCompHov(i)}
-                onMouseLeave={() => setCompHov(null)}
-                style={{
-                  background: compHov===i ? `rgba(${ach.color},0.09)` : 'rgba(255,255,255,0.03)',
-                  border:`1px solid rgba(${ach.color},${compHov===i?'0.6':'0.2'})`,
-                  padding:'20px 18px',
-                  transform: visible ? (compHov===i ? 'translateY(-5px)' : 'translateY(0)') : 'translateY(24px)',
-                  opacity: visible ? 1 : 0,
-                  transition:`all 0.35s ease ${i*0.08}s`,
-                  clipPath:'polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)',
-                  boxShadow: compHov===i ? `0 0 24px rgba(${ach.color},0.2)` : 'none',
-                  cursor:'none',
-                }}
-              >
-                {/* icon ring */}
-                <div style={{
-                  width:'52px', height:'52px', borderRadius:'50%',
-                  background:`rgba(${ach.color},0.1)`,
-                  border:`2px solid rgba(${ach.color},${compHov===i?'0.7':'0.3'})`,
-                  display:'flex', alignItems:'center', justifyContent:'center',
-                  fontSize:'1.4rem', marginBottom:'12px',
-                  boxShadow: compHov===i ? `0 0 16px rgba(${ach.color},0.4)` : 'none',
-                  transition:'all 0.3s',
-                }}>{ach.icon}</div>
-
-                <div style={{
-                  fontFamily:'Orbitron,monospace', fontSize:'0.92rem', fontWeight:700,
-                  color:`rgb(${ach.color})`, letterSpacing:'0.5px', marginBottom:'4px', lineHeight:1.4,
-                }}>{ach.title}</div>
-
-                <div style={{ fontFamily:'Rajdhani,sans-serif', fontSize:'1.05rem', color:colors.textMuted, marginBottom:'6px' }}>
-                  {ach.platform}
-                </div>
-
-                {compHov===i && (
-                  <div style={{
-                    fontFamily:'Rajdhani,sans-serif', fontSize:'1rem',
-                    color:colors.textMuted, lineHeight:1.6, marginBottom:'8px',
-                    animation:'fadeInScale 0.25s ease-out',
-                  }}>{ach.desc}</div>
-                )}
-
-                <div style={{
-                  fontFamily:'Orbitron,monospace', fontSize:'1.05rem',
-                  letterSpacing:'2px', color:`rgba(${ach.color},0.5)`,
-                }}>{ach.date}</div>
               </div>
             ))}
           </div>

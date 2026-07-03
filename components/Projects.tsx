@@ -6,17 +6,40 @@ const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
 
 const projects = [
   {
-    name:'StudyAI',emoji:'🤖',date:'Mar 2026',color:'0,245,255',tag:'AI AGENTS',priority:1,
+    name:'FinSight AI',emoji:'📈',date:'2026',color:'157,78,221',tag:'AI AGENT',priority:1,
+    problem:'Need an autonomous agent to conduct deep financial research, fetch hard metrics, scrape real-time news, and deliver an institutional-grade verdict.',
+    solution:'Next.js multi-agent LangGraph workflow. Sequential execution with Alpha Vantage and Tavily APIs. Fallback wrapper to Groq/Llama-3.',
+    impact:'Fully autonomous agent providing INVEST/WATCHLIST/PASS verdicts with structured Devil\'s Advocate committee reviews.',
+    tech:['Next.js','LangGraph','Gemini API','Alpha Vantage','Tavily'],
+    techIcons:[`${DEVICON}/nextjs/nextjs-original.svg`,'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg',`${DEVICON}/react/react-original.svg`],
+    github:'https://github.com/jyotsnak1603',
+    live:'https://fin-sight-beta-pied.vercel.app/',
+    image:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&h=400&fit=crop&auto=format&q=80',
+  },
+  {
+    name:'XenoReach AI',emoji:'🎯',date:'Jun 2026',color:'255,214,10',tag:'FULL STACK AI',priority:2,
+    problem:'D2C brands struggle to turn customer data into effective campaigns, targeting, and messaging without getting overwhelmed.',
+    solution:'AI-Native CRM using Django, Next.js, and PostgreSQL. Features human-in-the-loop AI for audience segmentation and campaign messages.',
+    impact:'Simulated realistic communication workflows with dedicated channel service and AI insights. Fully responsive dashboard.',
+    tech:['Next.js','Django','PostgreSQL','Gemini API','Tailwind CSS'],
+    techIcons:[`${DEVICON}/nextjs/nextjs-original.svg`,`${DEVICON}/django/django-plain.svg`,`${DEVICON}/postgresql/postgresql-original.svg`,'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg',`${DEVICON}/tailwindcss/tailwindcss-original.svg`],
+    github:'https://github.com/jyotsnak1603/xenoreach-ai',
+    live:'https://xenoreach-ai-one.vercel.app/',
+    image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=400&fit=crop&auto=format&q=80',
+  },
+  {
+    name:'StudyAI',emoji:'🤖',date:'Mar 2026',color:'0,245,255',tag:'AI AGENTS',priority:3,
     problem:'Students lack a single AI-powered platform for adaptive quizzes, intelligent scheduling, and personalized tutoring.',
     solution:'Django backend with 3 autonomous Gemini AI agents — Quiz Generator, Schedule Advisor, Tutor — protected by a 5-layer security pipeline.',
     impact:'Production-ready architecture with 9 relational models, OTP verification, rate limiting, CSRF & brute-force protection.',
     tech:['Python','Django','Gemini API','SQLite','REST APIs'],
     techIcons:[`${DEVICON}/python/python-original.svg`,`${DEVICON}/django/django-plain.svg`,'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg',`${DEVICON}/sqlite/sqlite-original.svg`],
     github:'https://github.com/devyansh770-hue/AIStudyAssistant',
+    live:'https://aistudyassistant.tech/',
     image:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'ArogyaCheck',emoji:'🏥',date:'Feb – Mar 2026',color:'6,255,165',tag:'HEALTH TECH',priority:2,
+    name:'ArogyaCheck',emoji:'🏥',date:'Feb – Mar 2026',color:'6,255,165',tag:'HEALTH TECH',priority:4,
     problem:'68% of rural Indians have zero access to preventive disease screening — no doctors, no tools, no early warnings.',
     solution:'Full-stack Django health platform with a multi-factor risk engine analyzing 15+ parameters (age, BMI, family history, lifestyle) for diabetes, hypertension, and heart disease.',
     impact:'80% faster load time (35s → 7s) optimized for 2G networks. 3 user roles. Deployed on low-end devices in the field.',
@@ -26,7 +49,7 @@ const projects = [
     image:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'StackQora',emoji:'⚡',date:'Jan – Mar 2026',color:'255,190,11',tag:'FULL STACK',priority:3,
+    name:'StackQora',emoji:'⚡',date:'Jan – Mar 2026',color:'255,190,11',tag:'FULL STACK',priority:5,
     problem:'Developers drown in scattered documentation with no personal note system, no progress tracking, no unified search.',
     solution:'Next.js knowledge hub — 30+ pages, scroll-spy TOC, live global search, dark/light theme, persistent notes via localStorage.',
     impact:'3-column documentation layout. Real-time progress tracker. 100% client-side, lightning fast.',
@@ -36,7 +59,7 @@ const projects = [
     image:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'Research Publication Manager',emoji:'📚',date:'Jun – Jul 2025',color:'131,56,236',tag:'DATABASE',priority:4,
+    name:'Research Publication Manager',emoji:'📚',date:'Jun – Jul 2025',color:'131,56,236',tag:'DATABASE',priority:6,
     problem:'100+ faculty and students had no centralized system for managing, tracking, or analyzing research publications.',
     solution:'Streamlit frontend + Oracle DB + PL/SQL automation — role-based access, duplicate detection, audit logging, interactive analytics.',
     impact:'85% reduction in data entry errors. Processes 500+ publication records with sub-second query time.',
@@ -46,7 +69,7 @@ const projects = [
     image:'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'Crime Incidents Dashboard',emoji:'🔍',date:'Dec 2025',color:'255,0,110',tag:'DATA ANALYTICS',priority:5,
+    name:'Crime Incidents Dashboard',emoji:'🔍',date:'Dec 2025',color:'255,0,110',tag:'DATA ANALYTICS',priority:7,
     problem:'Crime data sat in raw spreadsheets — no patterns, no insights, no way to support public safety decisions visually.',
     solution:'Multi-page Power BI dashboard with DAX measures, Power Query cleaning, slicers, trend analysis, weapon & victim visualization.',
     impact:'Enabled data-driven insights across time, location, offense type and demographics for better decision-making.',
@@ -56,7 +79,7 @@ const projects = [
     image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'Real-Time Process Monitor',emoji:'⚙️',date:'Mar 2025',color:'255,120,0',tag:'SYSTEMS',priority:6,
+    name:'Real-Time Process Monitor',emoji:'⚙️',date:'Mar 2025',color:'255,120,0',tag:'SYSTEMS',priority:8,
     problem:'System admins lacked real-time visibility into CPU/memory and process scheduling efficiency on live systems.',
     solution:'Python dashboard implementing EDF scheduling with live resource graphs and comparison against Round Robin and FCFS.',
     impact:'Instant performance issue detection, visual CPU & memory optimization for system administrators.',
@@ -89,7 +112,7 @@ export default function Projects() {
             MISSION LOGS
           </h2>
           <p style={{fontFamily:'Rajdhani,sans-serif',fontSize:'0.9rem',letterSpacing:'2px',color:colors.textMuted}}>
-            SIX BATTLES FOUGHT. SIX PROBLEMS SOLVED.
+            EIGHT BATTLES FOUGHT. EIGHT PROBLEMS SOLVED.
           </p>
         </div>
 
@@ -223,6 +246,20 @@ export default function Projects() {
               }}>
                 🐙 GITHUB
               </a>
+              {proj.live && (
+                <a href={proj.live} target="_blank" rel="noopener noreferrer" 
+                  aria-label={`View ${proj.name} Live`}
+                  style={{
+                  fontFamily:'Orbitron,monospace',fontSize:'1.1rem',letterSpacing:'2px',
+                  padding:'8px 18px',border:`1px solid rgba(${proj.color},0.6)`,
+                  background:`rgba(${proj.color},0.15)`,color:`rgb(${proj.color})`,
+                  textDecoration:'none',cursor:'none',
+                  clipPath:'polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)',
+                  transition:'all 0.3s',
+                }}>
+                  🚀 LIVE DEMO
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -311,14 +348,28 @@ export default function Projects() {
               </div>
             </div>
 
-            <a href={proj.github} target="_blank" rel="noopener noreferrer" className="game-btn" 
-              aria-label={`View ${proj.name} repository on GitHub`}
-              style={{
-              display:'inline-flex',alignItems:'center',gap:'8px',
-              textDecoration:'none',fontSize:'1.1rem',
-            }}>
-              🐙 VIEW ON GITHUB
-            </a>
+            <div style={{display:'flex',gap:'12px',flexWrap:'wrap'}}>
+              <a href={proj.github} target="_blank" rel="noopener noreferrer" className="game-btn" 
+                aria-label={`View ${proj.name} repository on GitHub`}
+                style={{
+                display:'inline-flex',alignItems:'center',gap:'8px',
+                textDecoration:'none',fontSize:'1.1rem',
+              }}>
+                🐙 VIEW ON GITHUB
+              </a>
+              {proj.live && (
+                <a href={proj.live} target="_blank" rel="noopener noreferrer" className="game-btn" 
+                  aria-label={`View ${proj.name} Live Demo`}
+                  style={{
+                  display:'inline-flex',alignItems:'center',gap:'8px',
+                  textDecoration:'none',fontSize:'1.1rem',
+                  borderColor:`rgba(${proj.color},0.8)`,
+                  color:`rgb(${proj.color})`
+                }}>
+                  🚀 LIVE DEMO
+                </a>
+              )}
+            </div>
           </div>
         </div>
       )}
