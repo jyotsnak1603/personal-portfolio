@@ -4,7 +4,7 @@ import { useTheme } from './ThemeContext'
 
 interface IntroProps { onStart: () => void }
 
-const ROLES = ['Full Stack Developer','Data Analyst','Python Engineer','AI Builder','Problem Solver']
+const ROLES = ['AI Agent Developer','Full Stack Developer','AI Workflows Builder','Data Analyst','Python Engineer','Problem Solver']
 const SOCIALS = [
   { icon:'🐙', label:'GitHub',     url:'https://github.com/jyotsnak1603',          c:'200,200,200' },
   { icon:'💼', label:'LinkedIn',   url:'https://www.linkedin.com/in/jyotsna-chaudhary-0a165828a/', c:'0,150,255'   },
@@ -221,9 +221,8 @@ export default function Intro({ onStart }: IntroProps) {
               transition:'opacity 0.75s ease, transform 0.75s cubic-bezier(0.22,1,0.36,1)',
             }}>
 
-              {/* eyebrow */}
               <div style={{fontFamily:'Orbitron,monospace',fontSize:'0.42rem',letterSpacing:'6px',color:`${colors.accent1}44`}}>
-                ◈ FULL STACK · DATA · AI · 2026
+                ◈ AI AGENT DEVELOPER · FULL STACK · DATA · 2026
               </div>
 
               {/* name */}

@@ -6,9 +6,9 @@ const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
 
 const projects = [
   {
-    name:'FinSight AI',emoji:'📈',date:'2026',color:'157,78,221',tag:'AI AGENT',priority:1,
+    name:'FinSight AI',emoji:'📈',date:'2026',color:'157,78,221',tag:'AI BASED · AGENT',priority:1,
     problem:'Need an autonomous agent to conduct deep financial research, fetch hard metrics, scrape real-time news, and deliver an institutional-grade verdict.',
-    solution:'Next.js multi-agent LangGraph workflow. Sequential execution with Alpha Vantage and Tavily APIs. Fallback wrapper to Groq/Llama-3.',
+    solution:'Next.js multi-agent LangGraph workflow. Sequential execution with Alpha Vantage and Tavily APIs. Rapidly prototyped fallback wrapper to Groq/Llama-3 for robust agentic workflows.',
     impact:'Fully autonomous agent providing INVEST/WATCHLIST/PASS verdicts with structured Devil\'s Advocate committee reviews.',
     tech:['Next.js','LangGraph','Gemini API','Alpha Vantage','Tavily'],
     techIcons:[`${DEVICON}/nextjs/nextjs-original.svg`,'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg',`${DEVICON}/react/react-original.svg`],
@@ -17,9 +17,9 @@ const projects = [
     image:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'XenoReach AI',emoji:'🎯',date:'Jun 2026',color:'255,214,10',tag:'FULL STACK AI',priority:2,
+    name:'XenoReach AI',emoji:'🎯',date:'Jun 2026',color:'255,214,10',tag:'FULL STACK · AI',priority:2,
     problem:'D2C brands struggle to turn customer data into effective campaigns, targeting, and messaging without getting overwhelmed.',
-    solution:'AI-Native CRM using Django, Next.js, and PostgreSQL. Features human-in-the-loop AI for audience segmentation and campaign messages.',
+    solution:'AI-Native CRM using Django, Next.js, and PostgreSQL. Features human-in-the-loop AI workflows for audience segmentation and campaign messages.',
     impact:'Simulated realistic communication workflows with dedicated channel service and AI insights. Fully responsive dashboard.',
     tech:['Next.js','Django','PostgreSQL','Gemini API','Tailwind CSS'],
     techIcons:[`${DEVICON}/nextjs/nextjs-original.svg`,`${DEVICON}/django/django-plain.svg`,`${DEVICON}/postgresql/postgresql-original.svg`,'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg',`${DEVICON}/tailwindcss/tailwindcss-original.svg`],
@@ -28,9 +28,9 @@ const projects = [
     image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'StudyAI',emoji:'🤖',date:'Mar 2026',color:'0,245,255',tag:'AI AGENTS',priority:3,
+    name:'StudyAI',emoji:'🤖',date:'Mar 2026',color:'0,245,255',tag:'AI BASED · AGENT',priority:3,
     problem:'Students lack a single AI-powered platform for adaptive quizzes, intelligent scheduling, and personalized tutoring.',
-    solution:'Django backend with 3 autonomous Gemini AI agents — Quiz Generator, Schedule Advisor, Tutor — protected by a 5-layer security pipeline.',
+    solution:'Django backend with 3 autonomous Gemini AI agents — Quiz Generator, Schedule Advisor, Tutor — integrated into a scalable knowledge workflow and RAG-based pipeline.',
     impact:'Production-ready architecture with 9 relational models, OTP verification, rate limiting, CSRF & brute-force protection.',
     tech:['Python','Django','Gemini API','SQLite','REST APIs'],
     techIcons:[`${DEVICON}/python/python-original.svg`,`${DEVICON}/django/django-plain.svg`,'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg',`${DEVICON}/sqlite/sqlite-original.svg`],
@@ -39,7 +39,7 @@ const projects = [
     image:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'ArogyaCheck',emoji:'🏥',date:'Feb – Mar 2026',color:'6,255,165',tag:'HEALTH TECH',priority:4,
+    name:'ArogyaCheck',emoji:'🏥',date:'Feb – Mar 2026',color:'6,255,165',tag:'HEALTH TECH · DATA SCIENCE',priority:4,
     problem:'68% of rural Indians have zero access to preventive disease screening — no doctors, no tools, no early warnings.',
     solution:'Full-stack Django health platform with a multi-factor risk engine analyzing 15+ parameters (age, BMI, family history, lifestyle) for diabetes, hypertension, and heart disease.',
     impact:'80% faster load time (35s → 7s) optimized for 2G networks. 3 user roles. Deployed on low-end devices in the field.',
@@ -69,7 +69,7 @@ const projects = [
     image:'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&h=400&fit=crop&auto=format&q=80',
   },
   {
-    name:'Crime Incidents Dashboard',emoji:'🔍',date:'Dec 2025',color:'255,0,110',tag:'DATA ANALYTICS',priority:7,
+    name:'Crime Incidents Dashboard',emoji:'🔍',date:'Dec 2025',color:'255,0,110',tag:'DATA SCIENCE',priority:7,
     problem:'Crime data sat in raw spreadsheets — no patterns, no insights, no way to support public safety decisions visually.',
     solution:'Multi-page Power BI dashboard with DAX measures, Power Query cleaning, slicers, trend analysis, weapon & victim visualization.',
     impact:'Enabled data-driven insights across time, location, offense type and demographics for better decision-making.',

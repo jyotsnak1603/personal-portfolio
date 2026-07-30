@@ -27,11 +27,22 @@ const ALL_SKILLS = [
   { n:'GitHub',     l:D+'/github/github-original.svg',           v:85, g:'Tools',      c:'#E0E0E0' },
   { n:'VS Code',    l:D+'/vscode/vscode-original.svg',           v:92, g:'Tools',      c:'#29B6F6' },
   { n:'Docker',     l:D+'/docker/docker-original.svg',           v:60, g:'Tools',      c:'#26C6DA' },
+  { n:'LangGraph',  l:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', v:85, g:'AI Frameworks', c:'#FF5722' },
+  { n:'CrewAI',     l:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', v:82, g:'AI Frameworks', c:'#FF9800' },
+  { n:'n8n',        l:'https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png', v:80, g:'AI Frameworks', c:'#EA4335' },
+  { n:'MCP',        l:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/json/json-original.svg', v:85, g:'AI Frameworks', c:'#4CAF50' },
+  { n:'Cursor',     l:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg', v:90, g:'AI Frameworks', c:'#2196F3' },
+  { n:'Vector DBs', l:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', v:88, g:'AI Frameworks', c:'#3F51B5' },
+  { n:'Claude 3',   l:'https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/logo.png', v:90, g:'AI Models', c:'#D32F2F' },
+  { n:'GPT-4',      l:'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg', v:92, g:'AI Models', c:'#10A37F' },
+  { n:'Gemini',     l:'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg', v:90, g:'AI Models', c:'#1976D2' },
+  { n:'LLaMA',      l:'https://upload.wikimedia.org/wikipedia/commons/a/ab/Meta-Logo.png', v:85, g:'AI Models', c:'#1877F2' },
+  { n:'Mistral',    l:'https://raw.githubusercontent.com/mistralai/mistral-src/main/mistral_logo.png', v:82, g:'AI Models', c:'#F57C00' },
 ]
 
-const GROUPS = ['Languages', 'Frameworks', 'Data & AI', 'Database', 'Tools']
+const GROUPS = ['Languages', 'Frameworks', 'AI Frameworks', 'AI Models', 'Data & AI', 'Database', 'Tools']
 const GCOL: Record<string,string> = {
-  'Languages':'#4FC3F7','Frameworks':'#00E676','Data & AI':'#CE93D8','Database':'#EF5350','Tools':'#FF7043'
+  'Languages':'#4FC3F7','Frameworks':'#00E676','AI Frameworks':'#FF9800','AI Models':'#10A37F','Data & AI':'#CE93D8','Database':'#EF5350','Tools':'#FF7043'
 }
 
 const SOCIALS = [
